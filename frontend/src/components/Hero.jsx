@@ -1,29 +1,95 @@
+import { useEffect, useState } from "react";
+import API from "../api/api";
+import hero from "../assets/hero.png";
+import resume from "../assets/resume.pdf";
+
 function Hero() {
+
+  const [profile, setProfile] = useState({});
+
+  useEffect(() => {
+
+    API.get("/profile")
+      .then((response) => {
+        setProfile(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+
+  }, []);
+
   return (
-    <section className="container text-center py-5">
 
-      <h1 className="display-2 fw-bold">
-        RAJU JILLA
-      </h1>
+    <section id="home" className="container py-5">
 
-      <h2 className="text-primary">
-        Cloud & DevOps Engineer
-      </h2>
+      <div className="row align-items-center">
 
-      <p className="lead mt-4">
-        AWS Infrastructure • Kubernetes • Terraform • Docker • CI/CD • Platform Reliability
-      </p>
+        <div className="col-lg-6">
 
-      <button className="btn btn-primary btn-lg me-3">
-        Download Resume
-      </button>
+          <h5 className="text-info">
+            👋 Hello, I'm
+          </h5>
 
-      <button className="btn btn-outline-primary btn-lg">
-        View Projects
-      </button>
+          <h1 className="display-2 fw-bold text-light">
+            {profile.name}
+          </h1>
+
+          <h3 className="text-primary mb-3">
+            {profile.role}
+          </h3>
+
+          <p className="lead mt-4 text-white">
+            {profile.summary}
+          </p>
+
+          <div className="mt-4">
+
+            <a
+              href={resume}
+              download="Raju_Jilla_Resume.pdf"
+              className="btn btn-primary btn-lg me-3"
+            >
+              📄 Download Resume
+            </a>
+
+            <button
+              className="btn btn-outline-info btn-lg"
+              onClick={() =>
+                document
+                  .getElementById("projects")
+                  .scrollIntoView({ behavior: "smooth" })
+              }
+            >
+              🚀 View Projects
+            </button>
+
+          </div>
+
+        </div>
+
+        <div className="col-lg-6 text-center">
+
+          <img
+            src={hero}
+            alt="Hero"
+            className="img-fluid rounded-circle shadow-lg"
+            style={{
+              width: "420px",
+              height: "420px",
+              objectFit: "cover",
+              border: "5px solid #0d6efd"
+            }}
+          />
+
+        </div>
+
+      </div>
 
     </section>
+
   );
+
 }
 
 export default Hero;

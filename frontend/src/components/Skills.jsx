@@ -1,39 +1,47 @@
-function Skills() {
-  return (
-    <section className="container py-5">
+import { useEffect, useState } from "react";
+import API from "../api/api";
 
-      <h2>Technical Skills</h2>
+function Skills() {
+
+  const [skills, setSkills] = useState([]);
+
+  useEffect(() => {
+
+    API.get("/skills")
+      .then((response) => {
+        setSkills(response.data);
+      });
+
+  }, []);
+
+  return (
+
+    <section id="skills" className="container py-5">
+
+      <h2>Skills</h2>
 
       <div className="row">
 
-        <div className="col-md-3">
-          <div className="card p-3 text-center">
-            AWS
-          </div>
-        </div>
+        {skills.map((skill, index) => (
 
-        <div className="col-md-3">
-          <div className="card p-3 text-center">
-            Docker
-          </div>
-        </div>
+          <div className="col-md-3 mb-3" key={index}>
 
-        <div className="col-md-3">
-          <div className="card p-3 text-center">
-            Kubernetes
-          </div>
-        </div>
+            <div className="card p-3 text-center">
 
-        <div className="col-md-3">
-          <div className="card p-3 text-center">
-            Terraform
+              {skill}
+
+            </div>
+
           </div>
-        </div>
+
+        ))}
 
       </div>
 
     </section>
+
   );
+
 }
 
 export default Skills;
