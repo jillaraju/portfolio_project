@@ -24,7 +24,7 @@ app.register_blueprint(contact)
 app.register_blueprint(stats)
 
 # Home Route
-@app.route("/")
+@app.route("/api")
 def home():
     return {
         "message": "Portfolio Backend Running Successfully",

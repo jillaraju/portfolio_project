@@ -3,7 +3,7 @@ from database import cursor
 
 experience = Blueprint("experience", __name__)
 
-@experience.route("/experience", methods=["GET"])
+@experience.route("/api/experience", methods=["GET"])
 def get_experience():
 
     cursor.execute("""

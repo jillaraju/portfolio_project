@@ -3,7 +3,7 @@ from database import cursor
 
 skills = Blueprint("skills", __name__)
 
-@skills.route("/skills", methods=["GET"])
+@skills.route("/api/skills", methods=["GET"])
 def get_skills():
 
     cursor.execute("SELECT skill_name FROM skills")

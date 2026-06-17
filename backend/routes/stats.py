@@ -3,7 +3,7 @@ from database import cursor
 
 stats = Blueprint("stats", __name__)
 
-@stats.route("/stats", methods=["GET"])
+@stats.route("/api/stats", methods=["GET"])
 def get_stats():
 
     # Count projects

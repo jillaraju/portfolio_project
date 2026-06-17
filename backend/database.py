@@ -1,11 +1,12 @@
+import os
 import psycopg2
 
 connection = psycopg2.connect(
-    host="postgres",
-    port=5432,
-    database="portfolio_db",
-    user="postgres",
-    password="raju1999"
+    host=os.getenv("DB_HOST"),
+    port=os.getenv("DB_PORT", "5432"),
+    database=os.getenv("DB_NAME"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD")
 )
 
 cursor = connection.cursor()

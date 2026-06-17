@@ -4,7 +4,7 @@ from database import cursor
 # Create Blueprint
 profile = Blueprint("profile", __name__)
 
-@profile.route("/profile", methods=["GET"])
+@profile.route("/api/profile", methods=["GET"])
 def get_profile():
 
     cursor.execute("""

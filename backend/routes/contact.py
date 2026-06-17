@@ -3,7 +3,7 @@ from database import connection, cursor
 
 contact = Blueprint("contact", __name__)
 
-@contact.route("/contact", methods=["POST"])
+@contact.route("/api/contact", methods=["POST"])
 def save_contact():
 
     data = request.json

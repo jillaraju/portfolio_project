@@ -3,7 +3,7 @@ from database import cursor
 
 projects = Blueprint("projects", __name__)
 
-@projects.route("/projects", methods=["GET"])
+@projects.route("/api/projects", methods=["GET"])
 def get_projects():
 
     cursor.execute("""

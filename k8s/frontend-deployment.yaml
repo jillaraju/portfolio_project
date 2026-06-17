@@ -1,0 +1,32 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: frontend
+  namespace: portfolio
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+    metadata:
+      labels:
+        app: frontend
+
+    spec:
+      containers:
+
+      - name: frontend
+
+        image: rajujilla/portfolio-frontend:v3
+
+        imagePullPolicy: Always
+
+        ports:
+        - containerPort: 80
+
